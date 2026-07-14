@@ -3,6 +3,7 @@
 LOKNET is India's most advanced AI-powered, citizen-first smart city operating system. Designed to empower citizens by comparing announcements, budgets, timelines, progress metrics, and evidence, it ensures objective transparency without accusatory language.
 
 ## 🚀 Key Features
+
 - **Evidence-Based Accountability**: Comparative pipeline mapping announcements to budgets, timelines, official updates, and citizen evidence.
 - **Geospatial & 3D Twin**: Fully immersive Mapbox (2D/2.5D) and CesiumJS (3D) visualizations with real-time IoT overlay streams.
 - **FastAPI API Gateway**: Integrated GraphQL & REST proxying, JWT authentication, rate limiting, and circuit breakers.
@@ -38,7 +39,9 @@ LOKNET/
 ---
 
 ## 📄 Architectural & Business Documentation
+
 LOKNET includes a comprehensive enterprise-level specification suite located in the workspace root:
+
 1. **[Product Requirements Document (PRD)](file:///c:/Users/rahul/Desktop/VSCode_Projects/LOKNET/LOKNET_PRD.md)** - Explains vision, target user personas, and product roadmaps.
 2. **[Software Requirements Specification (SRS)](file:///c:/Users/rahul/Desktop/VSCode_Projects/LOKNET/LOKNET_SRS.md)** - Technical standard requirements and quality attributes (IEEE 830).
 3. **[Business Requirements Document (BRD)](file:///c:/Users/rahul/Desktop/VSCode_Projects/LOKNET/LOKNET_BRD.md)** - Financial ROI, costing model, economic/environmental impact analysis.
@@ -63,6 +66,7 @@ LOKNET includes a comprehensive enterprise-level specification suite located in 
 ## 🛠️ Local Development Setup
 
 ### Prerequisites
+
 1. **Node.js**: `v18.0.0` or higher.
 2. **pnpm**: `v8.0.0` or higher.
 3. **Docker & Docker Compose**: To run local database and streaming containers.
@@ -70,16 +74,19 @@ LOKNET includes a comprehensive enterprise-level specification suite located in 
 ### Installation Steps
 
 1. **Spin up Local Databases & Event Streams**:
+
    ```bash
    docker-compose up -d
    ```
 
 2. **Install Workspace Dependencies**:
+
    ```bash
    pnpm install
    ```
 
 3. **Initialize Environment Configuration**:
+
    ```bash
    cp .env.example .env
    ```
@@ -93,18 +100,44 @@ LOKNET includes a comprehensive enterprise-level specification suite located in 
 
 ## 🏗️ Production Deployment
 
-### Build Workspace Apps & Services:
+### 1. Database Seeding & Schema Bootstrapping
+
+FastAPI microservices automatically bootstrap their own SQLite tables on launch. To populate all microservice databases with realistic smart city data:
+
+```bash
+py .agents/scratch/seed_sqlite.py
+```
+
+This seeds 100+ Users, 50+ Projects, 1,000+ Complaints, 500+ Budgets, and GIS entities.
+
+### 2. Render Blueprint Deploy (Backend)
+
+Render configuration is automated via the root [render.yaml](file:///c:/Users/rahul/Desktop/VSCode_Projects/LOKNET/render.yaml) blueprint:
+
+1. Import the repository into your GitHub account.
+2. Open Render and select **Blueprints**.
+3. Link the repository. Render will automatically configure PostgreSQL, Redis, and build/run all 5 services (api-gateway, auth-service, gis-service, ai-service, project-service).
+
+### 3. Vercel Deploy (Frontend Next.js)
+
+Link the repository on Vercel:
+
+1. Set the root directories to `apps/citizen-web`, `apps/admin-web`, and `apps/developer-portal` for the respective frontends.
+2. Inject the environment variable `NEXT_PUBLIC_API_URL` pointing to your deployed Render API Gateway URL.
+
+### 4. Build Workspace Apps:
+
 ```bash
 pnpm run build
 ```
 
-### Run Linters & Formatters:
-```bash
-pnpm run lint
-pnpm run format
-```
+### 5. Port Reference Map:
 
-### Clean Workspace Build Caches:
-```bash
-pnpm run clean
-```
+- `citizen-web` -> Port 3000
+- `admin-web` -> Port 3001
+- `developer-portal` -> Port 3002
+- `api-gateway` -> Port 8000
+- `auth-service` -> Port 8001
+- `gis-service` -> Port 8002
+- `ai-service` -> Port 4000
+- `project-service` -> Port 8006
