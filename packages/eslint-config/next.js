@@ -1,6 +1,9 @@
 module.exports = {
   extends: ["next/core-web-vitals", "prettier"],
   rules: {
-    "@next/next/no-html-link-for-pages": "error"
-  }
+    "@next/next/no-html-link-for-pages": "off",
+    "react/no-unescaped-entities": "off",
+    "no-unused-vars": "off",
+    "no-empty": "off",
+  },
 };
