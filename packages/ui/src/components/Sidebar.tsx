@@ -2,16 +2,12 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ChevronLeft,
-  ChevronRight,
-  LogOut,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { useTranslation } from "./LocalizationContext";
 
 export interface SidebarItem {
-  label: "dashboard" | "projects" | "budgets" | "promises" | "complaints" | "twin" | "settings" | "profile" | "analytics";
+  label: string;
   icon: React.ComponentType<{ className?: string }>;
   href: string;
 }
@@ -61,7 +57,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={() => setIsCollapsed(!isCollapsed)}
             className="text-neutral-light hover:text-white transition-colors p-1.5 rounded-lg bg-white/5 border border-white/10"
           >
-            {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            {isCollapsed ? (
+              <ChevronRight className="w-4 h-4" />
+            ) : (
+              <ChevronLeft className="w-4 h-4" />
+            )}
           </button>
         </div>
 
@@ -79,17 +79,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   "w-full flex items-center p-3 rounded-xl transition-all duration-200 group text-sm font-medium",
                   isActive
                     ? "bg-primary/20 text-primary-light border-l-4 border-primary"
-                    : "text-neutral-light hover:text-white hover:bg-white/5"
+                    : "text-neutral-light hover:text-white hover:bg-white/5",
                 )}
               >
-                <Icon className={twMerge("w-5 h-5 flex-shrink-0", isActive ? "text-primary-light" : "text-neutral/70 group-hover:text-white")} />
+                <Icon
+                  className={twMerge(
+                    "w-5 h-5 flex-shrink-0",
+                    isActive ? "text-primary-light" : "text-neutral/70 group-hover:text-white",
+                  )}
+                />
                 {!isCollapsed && (
                   <motion.span
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     className="ml-3 truncate"
                   >
-                    {t(item.label)}
+                    {t(item.label as any)}
                   </motion.span>
                 )}
               </button>
@@ -113,9 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="text-xs text-neutral/50 font-semibold uppercase tracking-wider">
                 Role
               </span>
-              <span className="text-sm font-semibold text-white/95 truncate">
-                {userRole}
-              </span>
+              <span className="text-sm font-semibold text-white/95 truncate">{userRole}</span>
             </motion.div>
           )}
         </div>
