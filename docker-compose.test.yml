@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # Isolated Database Mock for Tests
+  postgres-test:
+    image: timescale/timescaledb-ha:pg16-ts2.14-latest
+    container_name: loknet-postgres-test
+    environment:
+      POSTGRES_DB: loknet_test
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+    ports:
+      - "5433:5432"
+    networks:
+      - loknet-test-network
+
+  redis-test:
+    image: redis:7.2-alpine
+    container_name: loknet-redis-test
+    ports:
+      - "6380:6379"
+    networks:
+      - loknet-test-network
+
+  # Test Runner Agent
+  test-runner:
+    image: node:20-alpine
+    container_name: loknet-test-runner
+    depends_on:
+      - postgres-test
+      - redis-test
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - NODE_ENV=test
+      - DATABASE_URL=postgresql://test_user:test_password@postgres-test:5432/loknet_test
+    command: npm run test
+    networks:
+      - loknet-test-network
+
+networks:
+  loknet-test-network:
+    driver: bridge

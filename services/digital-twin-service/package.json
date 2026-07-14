@@ -1,0 +1,23 @@
+{
+  "name": "@loknet/digital-twin-service",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@loknet/types": "workspace:*",
+    "@loknet/utils": "workspace:*",
+    "kafkajs": "^2.2.4",
+    "redis": "^4.7.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@loknet/tsconfig": "workspace:*",
+    "@types/node": "^20.17.9",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.2"
+  }
+}

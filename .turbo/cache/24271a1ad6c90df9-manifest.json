@@ -1,0 +1,41 @@
+{
+  "files": {
+    "packages\\utils\\.turbo\\turbo-build.log": {
+      "size": 722,
+      "mtime_nanos": 1783859132015831700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "packages\\utils\\dist\\index.d.mts": {
+      "size": 616,
+      "mtime_nanos": 1783788739009978200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "packages\\utils\\dist\\index.d.ts": {
+      "size": 616,
+      "mtime_nanos": 1783788739011981500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "packages\\utils\\dist\\index.mjs": {
+      "size": 1880,
+      "mtime_nanos": 1783788739015507500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "packages\\utils\\dist\\index.js": {
+      "size": 3000,
+      "mtime_nanos": 1783788739013993100,
+      "mode": 420,
+      "is_dir": false
+    }
+  },
+  "order": [
+    "packages\\utils\\.turbo\\turbo-build.log",
+    "packages\\utils\\dist\\index.d.mts",
+    "packages\\utils\\dist\\index.d.ts",
+    "packages\\utils\\dist\\index.js",
+    "packages\\utils\\dist\\index.mjs"
+  ]
+}

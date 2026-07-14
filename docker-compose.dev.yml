@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # Dev Database Admin Tools
+  adminer:
+    image: adminer:latest
+    container_name: loknet-adminer-dev
+    ports:
+      - "8080:8080"
+    networks:
+      - loknet-dev-network
+    restart: always
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: loknet-pgadmin-dev
+    environment:
+      PGADMIN_DEFAULT_EMAIL: dev@loknet.gov.in
+      PGADMIN_DEFAULT_PASSWORD: dev_admin_pass
+    ports:
+      - "5050:80"
+    networks:
+      - loknet-dev-network
+    restart: always
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: loknet-mailpit-dev
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - loknet-dev-network
+    restart: always
+
+  # Hot-Reload Dev Microservices Configuration
+  api-gateway:
+    build:
+      context: .
+      dockerfile: ./services/api-gateway/Dockerfile
+    volumes:
+      - ./services/api-gateway:/app
+    environment:
+      - ENV=development
+      - DEBUG=true
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    networks:
+      - loknet-dev-network
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: ./services/auth-service/Dockerfile
+    volumes:
+      - ./services/auth-service:/app
+    environment:
+      - ENV=development
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+    ports:
+      - "8001:8001"
+    networks:
+      - loknet-dev-network
+
+networks:
+  loknet-dev-network:
+    driver: bridge

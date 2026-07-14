@@ -1,0 +1,67 @@
+global:
+  environment: production
+  domain: loknet.gov.in
+
+postgresql:
+  enabled: true
+  auth:
+    username: loknet_admin
+    password: loknet_secure_pass
+    database: loknet_db
+
+redis:
+  enabled: true
+  architecture: standalone
+
+services:
+  apiGateway:
+    replicaCount: 3
+    image: loknet/api-gateway:latest
+    service:
+      type: ClusterIP
+      port: 8000
+    autoscaling:
+      enabled: true
+      minReplicas: 3
+      maxReplicas: 10
+      targetCPUUtilizationPercentage: 80
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 1024Mi
+      requests:
+        cpu: 200m
+        memory: 256Mi
+
+  gisService:
+    replicaCount: 2
+    image: loknet/gis-service:latest
+    service:
+      type: ClusterIP
+      port: 8002
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 6
+      targetCPUUtilizationPercentage: 85
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 1024Mi
+      requests:
+        cpu: 200m
+        memory: 256Mi
+
+  authService:
+    replicaCount: 2
+    image: loknet/auth-service:latest
+    service:
+      type: ClusterIP
+      port: 8001
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi

@@ -1,0 +1,210 @@
+version: '3.8'
+
+services:
+  # Unified TimescaleDB & PostGIS Database
+  postgres:
+    image: timescale/timescaledb-ha:pg16-ts2.14-latest
+    container_name: loknet-postgres
+    environment:
+      POSTGRES_DB: loknet_db
+      POSTGRES_USER: loknet_admin
+      POSTGRES_PASSWORD: loknet_secure_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/postgres:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+  # MongoDB for unstructured datasets and logs
+  mongodb:
+    image: mongo:7.0
+    container_name: loknet-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+  # Redis for sessions, rate limiting, and caching
+  redis:
+    image: redis:7.2-alpine
+    container_name: loknet-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+  # MQTT Broker for IoT sensor streams
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: loknet-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./infrastructure/mosquitto/config:/mosquitto/config
+      - ./infrastructure/mosquitto/data:/mosquitto/data
+      - ./infrastructure/mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+
+  # Apache Kafka Event Streaming Engine
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: loknet-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: loknet-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # Core Services
+  auth-service:
+    build: ./services/auth-service
+    container_name: loknet-auth-service
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: postgresql://loknet_admin:loknet_secure_pass@postgres:5432/loknet_db
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: super_secret_auth_identity_signing_key_production_grade
+    restart: unless-stopped
+
+  gis-service:
+    build: ./services/gis-service
+    container_name: loknet-gis-service
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8002:8002"
+    environment:
+      DATABASE_URL: postgresql://loknet_admin:loknet_secure_pass@postgres:5432/loknet_db
+      REDIS_URL: redis://redis:6379/0
+    restart: unless-stopped
+
+  digital-twin-service:
+    build: ./services/digital-twin-service
+    container_name: loknet-digital-twin-service
+    depends_on:
+      - redis
+    ports:
+      - "8003:8003"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    restart: unless-stopped
+
+  ai-service:
+    build: ./services/ai-service
+    container_name: loknet-ai-service
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgresql://loknet_admin:loknet_secure_pass@postgres:5432/loknet_db
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: super_secret_auth_identity_signing_key_production_grade
+    restart: unless-stopped
+
+  project-service:
+    build: ./services/project-service
+    container_name: loknet-project-service
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8006:8006"
+    environment:
+      DATABASE_URL: postgresql://loknet_admin:loknet_secure_pass@postgres:5432/loknet_db
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: super_secret_auth_identity_signing_key_production_grade
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./services/api-gateway
+    container_name: loknet-api-gateway
+    depends_on:
+      - auth-service
+      - gis-service
+      - digital-twin-service
+      - ai-service
+      - project-service
+      - redis
+    ports:
+      - "8000:8000"
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:8001
+      GIS_SERVICE_URL: http://gis-service:8002
+      USER_SERVICE_URL: http://project-service:8006
+      TWIN_SERVICE_WS_URL: ws://digital-twin-service:8003
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: super_secret_auth_identity_signing_key_production_grade
+    restart: unless-stopped
+
+  # Next.js Portals
+  citizen-web:
+    build:
+      context: .
+      dockerfile: ./apps/citizen-web/Dockerfile
+    container_name: loknet-citizen-web
+    depends_on:
+      - api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    restart: unless-stopped
+
+  admin-web:
+    build:
+      context: .
+      dockerfile: ./apps/admin-web/Dockerfile
+    container_name: loknet-admin-web
+    depends_on:
+      - api-gateway
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    restart: unless-stopped
+
+  developer-portal:
+    build:
+      context: .
+      dockerfile: ./apps/developer-portal/Dockerfile
+    container_name: loknet-developer-portal
+    depends_on:
+      - api-gateway
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  mongodb_data:
+  redis_data:

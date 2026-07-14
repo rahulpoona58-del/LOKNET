@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    image: ghcr.io/loknet/api-gateway:latest
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+        reservations:
+          memory: 128M
+      restart_policy:
+        condition: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - loknet-prod-network
+
+  auth-service:
+    image: ghcr.io/loknet/auth-service:latest
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+        reservations:
+          memory: 128M
+      restart_policy:
+        condition: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - loknet-prod-network
+
+  gis-service:
+    image: ghcr.io/loknet/gis-service:latest
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - loknet-prod-network
+
+networks:
+  loknet-prod-network:
+    driver: overlay
+    attachable: true

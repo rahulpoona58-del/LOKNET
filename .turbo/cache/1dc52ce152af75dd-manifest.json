@@ -1,0 +1,41 @@
+{
+  "files": {
+    "services/digital-twin-service/dist/index.js.map": {
+      "size": 10599,
+      "mtime_nanos": 1784003343791154200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "services/digital-twin-service/dist/index.d.ts": {
+      "size": 11,
+      "mtime_nanos": 1784003343806519400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "services/digital-twin-service/.turbo/turbo-build.log": {
+      "size": 127,
+      "mtime_nanos": 1784003344803773100,
+      "mode": 420,
+      "is_dir": false
+    },
+    "services/digital-twin-service/dist": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "services/digital-twin-service/dist/index.js": {
+      "size": 15827,
+      "mtime_nanos": 1784003343793521200,
+      "mode": 420,
+      "is_dir": false
+    }
+  },
+  "order": [
+    "services/digital-twin-service/.turbo/turbo-build.log",
+    "services/digital-twin-service/dist",
+    "services/digital-twin-service/dist/index.d.ts",
+    "services/digital-twin-service/dist/index.js",
+    "services/digital-twin-service/dist/index.js.map"
+  ]
+}

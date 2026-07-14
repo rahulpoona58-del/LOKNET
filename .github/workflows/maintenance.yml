@@ -1,0 +1,52 @@
+name: Scheduled Maintenance & Health Checks
+
+on:
+  schedule:
+    - cron: '0 0 * * *'    # Nightly Build at 00:00 UTC
+    - cron: '0 12 * * 0'   # Weekly Health Check Sunday 12:00 UTC
+
+jobs:
+  nightly-build:
+    name: Nightly Monorepo Build Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Compile Codebase
+        run: pnpm run build
+
+  weekly-health:
+    name: Dependency Scan & Health Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Scan Dependencies (Trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          ignore-unfixed: true
+          format: 'table'
+          output: 'trivy-reports.txt'
+
+      - name: Upload Health Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-health-report
+          path: trivy-reports.txt

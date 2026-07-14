@@ -1,0 +1,615 @@
+{
+  "files": {
+    "apps/citizen-web/.next/routes-manifest.json": {
+      "size": 1317,
+      "mtime_nanos": 1783787651848170700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/pages": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/server/interception-route-rewrite-manifest.js": {
+      "size": 48,
+      "mtime_nanos": 1783787595108392200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/page.js.nft.json": {
+      "size": 7677,
+      "mtime_nanos": 1783787686587085500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/css/e6d8a10fbe8d25ed.css": {
+      "size": 800,
+      "mtime_nanos": 1783787605989127100,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/types/app/page.ts": {
+      "size": 3730,
+      "mtime_nanos": 1783787587933315500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/types/cache-life.d.ts": {
+      "size": 5863,
+      "mtime_nanos": 1783787587938317100,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/required-server-files.json": {
+      "size": 9271,
+      "mtime_nanos": 1783787637898743300,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/types/package.json": {
+      "size": 18,
+      "mtime_nanos": 1783787587937319200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/middleware-manifest.json": {
+      "size": 83,
+      "mtime_nanos": 1783787595108392200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/types/routes.d.ts": {
+      "size": 1397,
+      "mtime_nanos": 1783787576741040100,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/next-font-manifest.json": {
+      "size": 77,
+      "mtime_nanos": 1783787605975238500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/framework-fad3a15f30dbb708.js": {
+      "size": 189763,
+      "mtime_nanos": 1783787605994862700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/pages/_app-e62b178e33142806.js": {
+      "size": 912,
+      "mtime_nanos": 1783787605984307700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/pages/500.html": {
+      "size": 2007,
+      "mtime_nanos": 1783787649267592700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/_not-found.rsc": {
+      "size": 3638,
+      "mtime_nanos": 1783787649344973800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/build-manifest.json": {
+      "size": 995,
+      "mtime_nanos": 1783787605950819100,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/server-reference-manifest.js": {
+      "size": 123,
+      "mtime_nanos": 1783787587937319200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/914.8f0606f9d3977a19.js": {
+      "size": 5444,
+      "mtime_nanos": 1783787605988132500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/_not-found/page.js.nft.json": {
+      "size": 7836,
+      "mtime_nanos": 1783787686585075200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.turbo/turbo-build.log": {
+      "size": 979,
+      "mtime_nanos": 1783787687053497700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/diagnostics": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/server/app/index.meta": {
+      "size": 145,
+      "mtime_nanos": 1783787649344973800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/chunks/677.js": {
+      "size": 34877,
+      "mtime_nanos": 1783787587928314400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/prerender-manifest.json": {
+      "size": 1587,
+      "mtime_nanos": 1783787652021227700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/VLcdAcfgxN3qIvgiGCOuw": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/static/chunks/app": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/server/pages/404.html": {
+      "size": 6709,
+      "mtime_nanos": 1783787649344973800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/diagnostics/build-diagnostics.json": {
+      "size": 93,
+      "mtime_nanos": 1783787637963697800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/app/_not-found": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/static/chunks/main-474bcbf1193b9624.js": {
+      "size": 122099,
+      "mtime_nanos": 1783787605980749300,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/types/validator.ts": {
+      "size": 2111,
+      "mtime_nanos": 1783787576746038200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/535.ea0d56d924ca37e9.js": {
+      "size": 739,
+      "mtime_nanos": 1783787605988617600,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app-paths-manifest.json": {
+      "size": 76,
+      "mtime_nanos": 1783787595080383800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/pages/_error.js.nft.json": {
+      "size": 8536,
+      "mtime_nanos": 1783787686584539000,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/616-fa99135411883332.js": {
+      "size": 25965,
+      "mtime_nanos": 1783787605994182800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next": { "size": 0, "mtime_nanos": 0, "mode": 0, "is_dir": true },
+    "apps/citizen-web/.next/server/app/index.html": {
+      "size": 21458,
+      "mtime_nanos": 1783787649344973800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/types/app": { "size": 0, "mtime_nanos": 0, "mode": 0, "is_dir": true },
+    "apps/citizen-web/.next/static/chunks/179-3ccfdfa1c1d256ae.js": {
+      "size": 137461,
+      "mtime_nanos": 1783787605991160200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/app/layout-1eb6ee13620aed25.js": {
+      "size": 629,
+      "mtime_nanos": 1783787605987119400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/_not-found": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/server/pages": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/server/pages/_app.js": {
+      "size": 3357,
+      "mtime_nanos": 1783787587929317800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/VLcdAcfgxN3qIvgiGCOuw/_buildManifest.js": {
+      "size": 506,
+      "mtime_nanos": 1783787605980239000,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/pages/_error-eba3366e54c47187.js": {
+      "size": 5652,
+      "mtime_nanos": 1783787605983758300,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/diagnostics/framework.json": {
+      "size": 38,
+      "mtime_nanos": 1783787576813060400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/_not-found.html": {
+      "size": 6709,
+      "mtime_nanos": 1783787649344973800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/package.json": {
+      "size": 20,
+      "mtime_nanos": 1783787576804063800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/pages-manifest.json": {
+      "size": 128,
+      "mtime_nanos": 1783787651714955300,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/next-font-manifest.js": {
+      "size": 106,
+      "mtime_nanos": 1783787605958574000,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/webpack-runtime.js": {
+      "size": 1459,
+      "mtime_nanos": 1783787587929317800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/VLcdAcfgxN3qIvgiGCOuw/_ssgManifest.js": {
+      "size": 80,
+      "mtime_nanos": 1783787652221105900,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/567e3fde-8c71b67cb98676f3.js": {
+      "size": 173019,
+      "mtime_nanos": 1783787605994182800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/chunks": {
+      "size": 0,
+      "mtime_nanos": 0,
+      "mode": 0,
+      "is_dir": true
+    },
+    "apps/citizen-web/.next/app-build-manifest.json": {
+      "size": 1099,
+      "mtime_nanos": 1783787605956848100,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/main-app-494b8ccfa900e5ae.js": {
+      "size": 556,
+      "mtime_nanos": 1783787605980239000,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/css": { "size": 0, "mtime_nanos": 0, "mode": 0, "is_dir": true },
+    "apps/citizen-web/.next/server/chunks/471.js": {
+      "size": 69114,
+      "mtime_nanos": 1783787587927316800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/types": { "size": 0, "mtime_nanos": 0, "mode": 0, "is_dir": true },
+    "apps/citizen-web/.next/server/app/index.rsc": {
+      "size": 3523,
+      "mtime_nanos": 1783787649344973800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/pages/_document.js.nft.json": {
+      "size": 8544,
+      "mtime_nanos": 1783787686588085600,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/page.js": {
+      "size": 29677,
+      "mtime_nanos": 1783787587932316700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/app/_not-found/page-f7e07aaca4df344c.js": {
+      "size": 2670,
+      "mtime_nanos": 1783787605988617600,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/react-loadable-manifest.json": {
+      "size": 495,
+      "mtime_nanos": 1783787605950308400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/_not-found/page.js": {
+      "size": 14988,
+      "mtime_nanos": 1783787587933315500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/chunks/985.js": {
+      "size": 490517,
+      "mtime_nanos": 1783787587927316800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/middleware-react-loadable-manifest.js": {
+      "size": 506,
+      "mtime_nanos": 1783787605958574000,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static": { "size": 0, "mtime_nanos": 0, "mode": 0, "is_dir": true },
+    "apps/citizen-web/.next/server": { "size": 0, "mtime_nanos": 0, "mode": 0, "is_dir": true },
+    "apps/citizen-web/.next/server/app": { "size": 0, "mtime_nanos": 0, "mode": 0, "is_dir": true },
+    "apps/citizen-web/.next/static/chunks/polyfills-42372ed130431b0a.js": {
+      "size": 112594,
+      "mtime_nanos": 1783787605978235500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/functions-config-manifest.json": {
+      "size": 37,
+      "mtime_nanos": 1783787637785231800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/trace": {
+      "size": 37231,
+      "mtime_nanos": 1783787686655312400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/558-239c31f73a257451.js": {
+      "size": 173361,
+      "mtime_nanos": 1783787605993182700,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/images-manifest.json": {
+      "size": 905,
+      "mtime_nanos": 1783787652431973400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/middleware-build-manifest.js": {
+      "size": 921,
+      "mtime_nanos": 1783787605958574000,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/app/page-9ca6c355de06b1da.js": {
+      "size": 13906,
+      "mtime_nanos": 1783787605988132500,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/page_client-reference-manifest.js": {
+      "size": 12954,
+      "mtime_nanos": 1783787605996400400,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/pages/_document.js": {
+      "size": 368,
+      "mtime_nanos": 1783787587929317800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/server-reference-manifest.json": {
+      "size": 84,
+      "mtime_nanos": 1783787587940318800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/pages/_error.js": {
+      "size": 79784,
+      "mtime_nanos": 1783787587929317800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/BUILD_ID": {
+      "size": 21,
+      "mtime_nanos": 1783787637845844200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/_not-found/page_client-reference-manifest.js": {
+      "size": 13068,
+      "mtime_nanos": 1783787605994182800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/next-minimal-server.js.nft.json": {
+      "size": 14210,
+      "mtime_nanos": 1783787686633091200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/app/_not-found.meta": {
+      "size": 207,
+      "mtime_nanos": 1783787649344973800,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/server/pages/_app.js.nft.json": {
+      "size": 893,
+      "mtime_nanos": 1783787686585075200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/next-server.js.nft.json": {
+      "size": 91402,
+      "mtime_nanos": 1783787686633091200,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/app-path-routes-manifest.json": {
+      "size": 55,
+      "mtime_nanos": 1783787633060194900,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/export-marker.json": {
+      "size": 111,
+      "mtime_nanos": 1783787652585327100,
+      "mode": 420,
+      "is_dir": false
+    },
+    "apps/citizen-web/.next/static/chunks/webpack-fca70589bb91b69f.js": {
+      "size": 3410,
+      "mtime_nanos": 1783787605985469100,
+      "mode": 420,
+      "is_dir": false
+    }
+  },
+  "order": [
+    "apps/citizen-web/.next",
+    "apps/citizen-web/.next/BUILD_ID",
+    "apps/citizen-web/.next/app-build-manifest.json",
+    "apps/citizen-web/.next/app-path-routes-manifest.json",
+    "apps/citizen-web/.next/build-manifest.json",
+    "apps/citizen-web/.next/diagnostics",
+    "apps/citizen-web/.next/diagnostics/build-diagnostics.json",
+    "apps/citizen-web/.next/diagnostics/framework.json",
+    "apps/citizen-web/.next/export-marker.json",
+    "apps/citizen-web/.next/images-manifest.json",
+    "apps/citizen-web/.next/next-minimal-server.js.nft.json",
+    "apps/citizen-web/.next/next-server.js.nft.json",
+    "apps/citizen-web/.next/package.json",
+    "apps/citizen-web/.next/prerender-manifest.json",
+    "apps/citizen-web/.next/react-loadable-manifest.json",
+    "apps/citizen-web/.next/required-server-files.json",
+    "apps/citizen-web/.next/routes-manifest.json",
+    "apps/citizen-web/.next/server",
+    "apps/citizen-web/.next/server/app",
+    "apps/citizen-web/.next/server/app/_not-found",
+    "apps/citizen-web/.next/server/app/_not-found/page.js",
+    "apps/citizen-web/.next/server/app/_not-found/page.js.nft.json",
+    "apps/citizen-web/.next/server/app/_not-found/page_client-reference-manifest.js",
+    "apps/citizen-web/.next/server/app/_not-found.html",
+    "apps/citizen-web/.next/server/app/_not-found.meta",
+    "apps/citizen-web/.next/server/app/_not-found.rsc",
+    "apps/citizen-web/.next/server/app/index.html",
+    "apps/citizen-web/.next/server/app/index.meta",
+    "apps/citizen-web/.next/server/app/index.rsc",
+    "apps/citizen-web/.next/server/app/page.js",
+    "apps/citizen-web/.next/server/app/page.js.nft.json",
+    "apps/citizen-web/.next/server/app/page_client-reference-manifest.js",
+    "apps/citizen-web/.next/server/app-paths-manifest.json",
+    "apps/citizen-web/.next/server/chunks",
+    "apps/citizen-web/.next/server/chunks/471.js",
+    "apps/citizen-web/.next/server/chunks/677.js",
+    "apps/citizen-web/.next/server/chunks/985.js",
+    "apps/citizen-web/.next/server/functions-config-manifest.json",
+    "apps/citizen-web/.next/server/interception-route-rewrite-manifest.js",
+    "apps/citizen-web/.next/server/middleware-build-manifest.js",
+    "apps/citizen-web/.next/server/middleware-manifest.json",
+    "apps/citizen-web/.next/server/middleware-react-loadable-manifest.js",
+    "apps/citizen-web/.next/server/next-font-manifest.js",
+    "apps/citizen-web/.next/server/next-font-manifest.json",
+    "apps/citizen-web/.next/server/pages",
+    "apps/citizen-web/.next/server/pages/404.html",
+    "apps/citizen-web/.next/server/pages/500.html",
+    "apps/citizen-web/.next/server/pages/_app.js",
+    "apps/citizen-web/.next/server/pages/_app.js.nft.json",
+    "apps/citizen-web/.next/server/pages/_document.js",
+    "apps/citizen-web/.next/server/pages/_document.js.nft.json",
+    "apps/citizen-web/.next/server/pages/_error.js",
+    "apps/citizen-web/.next/server/pages/_error.js.nft.json",
+    "apps/citizen-web/.next/server/pages-manifest.json",
+    "apps/citizen-web/.next/server/server-reference-manifest.js",
+    "apps/citizen-web/.next/server/server-reference-manifest.json",
+    "apps/citizen-web/.next/server/webpack-runtime.js",
+    "apps/citizen-web/.next/static",
+    "apps/citizen-web/.next/static/VLcdAcfgxN3qIvgiGCOuw",
+    "apps/citizen-web/.next/static/VLcdAcfgxN3qIvgiGCOuw/_buildManifest.js",
+    "apps/citizen-web/.next/static/VLcdAcfgxN3qIvgiGCOuw/_ssgManifest.js",
+    "apps/citizen-web/.next/static/chunks",
+    "apps/citizen-web/.next/static/chunks/179-3ccfdfa1c1d256ae.js",
+    "apps/citizen-web/.next/static/chunks/535.ea0d56d924ca37e9.js",
+    "apps/citizen-web/.next/static/chunks/558-239c31f73a257451.js",
+    "apps/citizen-web/.next/static/chunks/567e3fde-8c71b67cb98676f3.js",
+    "apps/citizen-web/.next/static/chunks/616-fa99135411883332.js",
+    "apps/citizen-web/.next/static/chunks/914.8f0606f9d3977a19.js",
+    "apps/citizen-web/.next/static/chunks/app",
+    "apps/citizen-web/.next/static/chunks/app/_not-found",
+    "apps/citizen-web/.next/static/chunks/app/_not-found/page-f7e07aaca4df344c.js",
+    "apps/citizen-web/.next/static/chunks/app/layout-1eb6ee13620aed25.js",
+    "apps/citizen-web/.next/static/chunks/app/page-9ca6c355de06b1da.js",
+    "apps/citizen-web/.next/static/chunks/framework-fad3a15f30dbb708.js",
+    "apps/citizen-web/.next/static/chunks/main-474bcbf1193b9624.js",
+    "apps/citizen-web/.next/static/chunks/main-app-494b8ccfa900e5ae.js",
+    "apps/citizen-web/.next/static/chunks/pages",
+    "apps/citizen-web/.next/static/chunks/pages/_app-e62b178e33142806.js",
+    "apps/citizen-web/.next/static/chunks/pages/_error-eba3366e54c47187.js",
+    "apps/citizen-web/.next/static/chunks/polyfills-42372ed130431b0a.js",
+    "apps/citizen-web/.next/static/chunks/webpack-fca70589bb91b69f.js",
+    "apps/citizen-web/.next/static/css",
+    "apps/citizen-web/.next/static/css/e6d8a10fbe8d25ed.css",
+    "apps/citizen-web/.next/trace",
+    "apps/citizen-web/.next/types",
+    "apps/citizen-web/.next/types/app",
+    "apps/citizen-web/.next/types/app/page.ts",
+    "apps/citizen-web/.next/types/cache-life.d.ts",
+    "apps/citizen-web/.next/types/package.json",
+    "apps/citizen-web/.next/types/routes.d.ts",
+    "apps/citizen-web/.next/types/validator.ts",
+    "apps/citizen-web/.turbo/turbo-build.log"
+  ]
+}
