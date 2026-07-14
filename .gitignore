@@ -54,3 +54,11 @@ data/
 # OS specific files
 Thumbs.db
 ehthumbs.db
+
+# Turborepo & Build cache
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# Local databases
+*.db

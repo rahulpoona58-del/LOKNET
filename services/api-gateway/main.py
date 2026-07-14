@@ -23,6 +23,8 @@ AUTH_SERVICE_URL = os.getenv("AUTH_SERVICE_URL", "http://localhost:8001")
 GIS_SERVICE_URL = os.getenv("GIS_SERVICE_URL", "http://localhost:8002")
 USER_SERVICE_URL = os.getenv("USER_SERVICE_URL", "http://localhost:8004")
 TWIN_SERVICE_WS_URL = os.getenv("TWIN_SERVICE_WS_URL", "ws://localhost:8003")
+AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://localhost:4000")
+PROJECT_SERVICE_URL = os.getenv("PROJECT_SERVICE_URL", "http://localhost:8006")
 
 app = FastAPI(
     title="LOKNET API Gateway & Observability Service",
@@ -91,21 +93,25 @@ def verify_jwt(request: Request) -> Optional[dict]:
 # 5. Rate Limiter Middleware (Token Bucket)
 @app.middleware("http")
 async def rate_limiter_middleware(request: Request, call_next):
-    client_ip = request.client.host if request.client else "unknown"
-    key = f"rate_limit:{client_ip}"
-    
-    # Token Bucket settings: Max 60 req/min, fills 1 token per sec
-    tokens = await redis_client.get(key)
-    if tokens is None:
-        await redis_client.set(key, 60, ex=60)
-        tokens = 60
-    else:
-        tokens = int(tokens)
+    try:
+        client_ip = request.client.host if request.client else "unknown"
+        key = f"rate_limit:{client_ip}"
+        
+        # Token Bucket settings: Max 60 req/min, fills 1 token per sec
+        tokens = await redis_client.get(key)
+        if tokens is None:
+            await redis_client.set(key, 60, ex=60)
+            tokens = 60
+        else:
+            tokens = int(tokens)
 
-    if tokens <= 0:
-        return Response(content="Too many requests. Rate limit exceeded.", status_code=429)
+        if tokens <= 0:
+            return Response(content="Too many requests. Rate limit exceeded.", status_code=429)
 
-    await redis_client.decr(key)
+        await redis_client.decr(key)
+    except Exception as e:
+        # Fallback gracefully if Redis is down
+        print(f"Redis is unavailable, bypassing rate limiter: {str(e)}")
     return await call_next(request)
 
 # ==========================================
@@ -174,6 +180,42 @@ async def user_proxy(path: str, request: Request):
 @app.api_route("/api/v1/gis/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
 async def gis_proxy(path: str, request: Request):
     return await proxy_request("gis", f"{GIS_SERVICE_URL}/{path}", request)
+
+@app.api_route("/projects", methods=["GET", "POST", "PUT", "DELETE"])
+async def projects_route_proxy(request: Request):
+    return await proxy_request("user", f"{PROJECT_SERVICE_URL}/projects", request)
+
+@app.api_route("/trust/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def trust_route_proxy(path: str, request: Request):
+    return await proxy_request("user", f"{PROJECT_SERVICE_URL}/trust/{path}", request)
+
+@app.api_route("/schemes/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def schemes_route_proxy(path: str, request: Request):
+    return await proxy_request("user", f"{PROJECT_SERVICE_URL}/schemes/{path}", request)
+
+@app.api_route("/city-os/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def city_os_route_proxy(path: str, request: Request):
+    return await proxy_request("gis", f"{GIS_SERVICE_URL}/city-os/{path}", request)
+
+@app.api_route("/vision/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def vision_route_proxy(path: str, request: Request):
+    return await proxy_request("gis", f"{GIS_SERVICE_URL}/vision/{path}", request)
+
+@app.api_route("/api/v1/knowledge-graph", methods=["GET", "POST", "PUT", "DELETE"])
+async def knowledge_graph_route_proxy(request: Request):
+    return await proxy_request("ai", f"{AI_SERVICE_URL}/api/v1/knowledge-graph", request)
+
+@app.api_route("/api/v1/knowledge-graph/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def knowledge_graph_predictions_route_proxy(path: str, request: Request):
+    return await proxy_request("ai", f"{AI_SERVICE_URL}/api/v1/knowledge-graph/{path}", request)
+
+@app.api_route("/search/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def search_route_proxy(path: str, request: Request):
+    return await proxy_request("ai", f"{AI_SERVICE_URL}/search/{path}", request)
+
+@app.api_route("/documents/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def documents_route_proxy(path: str, request: Request):
+    return await proxy_request("ai", f"{AI_SERVICE_URL}/documents/{path}", request)
 
 # ==========================================
 # REAL-TIME WEBSOCKET PROXY

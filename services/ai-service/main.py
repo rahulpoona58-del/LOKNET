@@ -7,6 +7,7 @@ import time
 from sqlalchemy import create_engine, or_
 from sqlalchemy.orm import sessionmaker, Session
 import jwt
+from pydantic import BaseModel
 
 from config import settings
 from models import (
