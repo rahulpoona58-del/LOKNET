@@ -286,59 +286,69 @@ export default function CitizenPortalPage() {
 
         <main className="p-6 max-w-7xl w-full mx-auto space-y-6">
           {/* Header Command Center & Search */}
+          {/* Header Command Center & Search */}
           <Card
             glow
             hoverable={false}
-            className="p-6 border border-primary/20 bg-primary/5 rounded-xl"
+            className="p-6 border border-white/5 bg-slate-950/45 backdrop-blur-md rounded-2xl shadow-2xl relative overflow-hidden"
           >
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-              <div>
-                <h1 className="text-xl font-extrabold text-white flex items-center gap-2">
-                  <ShieldAlert className="text-primary-light w-6 h-6 animate-pulse" />
+            <div className="absolute top-0 right-0 w-80 h-32 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative z-10">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5" />
+                    LOKNET-OS LIVE
+                  </span>
+                </div>
+                <h1 className="text-xl font-extrabold tracking-tight text-white flex items-center gap-2 mt-1">
                   Unified City Intelligence Platform
                 </h1>
-                <p className="text-xs text-neutral/70 mt-1">
+                <p className="text-xs text-neutral/60">
                   Master Command Console governing all 44 active LOKNET AI, GIS, IoT, and Digital
                   Twin components.
                 </p>
               </div>
 
               {/* Cross-Module Search */}
-              <div className="flex w-full md:w-auto items-center gap-2">
+              <div className="flex w-full md:w-auto items-center gap-2 bg-white/5 p-1 rounded-xl border border-white/10">
                 <Input
                   placeholder="Cross-module search..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full md:w-64"
+                  className="w-full md:w-60 border-none bg-transparent focus:ring-0 text-xs py-1"
                 />
-                <Button onClick={handleGlobalSearch} variant="filled" className="px-4">
-                  <Search className="w-4 h-4" />
+                <Button onClick={handleGlobalSearch} variant="glass" className="px-3 py-1 text-xs">
+                  <Search className="w-3.5 h-3.5 text-neutral-light" />
                 </Button>
               </div>
             </div>
 
             {/* Search Results Display */}
             {searchResults.length > 0 && (
-              <div className="mt-4 p-4 bg-background-dark/80 rounded-xl border border-white/10 space-y-2">
-                <div className="flex justify-between items-center border-b border-white/5 pb-1 mb-2">
-                  <span className="text-[10px] font-bold text-primary-light uppercase">
-                    Search Results
+              <div className="mt-4 p-4 bg-black/60 rounded-xl border border-white/10 space-y-2 relative z-10 backdrop-blur-lg">
+                <div className="flex justify-between items-center border-b border-white/5 pb-1.5 mb-2">
+                  <span className="text-[10px] font-bold text-primary-light uppercase tracking-wider">
+                    Query Results Index
                   </span>
                   <Button
                     variant="ghost"
-                    className="text-[10px] p-0 h-auto"
+                    className="text-[10px] p-0 h-auto hover:text-white"
                     onClick={() => setSearchResults([])}
                   >
-                    Clear
+                    Dismiss
                   </Button>
                 </div>
                 {searchResults.map((r, i) => (
-                  <div key={i} className="text-xs flex justify-between items-start gap-4">
+                  <div
+                    key={i}
+                    className="text-xs flex justify-between items-start gap-4 p-2 hover:bg-white/5 rounded-lg transition"
+                  >
                     <div>
                       <span className="font-semibold text-white">{r.title}</span>
-                      <p className="text-neutral/60">{r.description}</p>
+                      <p className="text-[11px] text-neutral/50 mt-0.5">{r.description}</p>
                     </div>
-                    <span className="px-2 py-0.5 bg-primary/20 text-primary-light rounded text-[9px] uppercase font-bold">
+                    <span className="px-2 py-0.5 bg-primary/20 text-primary-light rounded text-[9px] uppercase font-bold tracking-wide">
                       {r.category}
                     </span>
                   </div>
@@ -352,61 +362,99 @@ export default function CitizenPortalPage() {
             <div className="space-y-6">
               {/* Daily briefs & Live Alert feeds */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card glow className="lg:col-span-2 space-y-4">
-                  <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
-                    <LayoutDashboard className="w-4 h-4 text-primary-light" />
-                    AI Executive Daily Brief
-                  </h2>
-                  <div className="bg-primary/10 border border-primary/20 p-4 rounded-xl">
-                    <span className="text-[10px] font-bold text-primary-light uppercase block">
+                <Card
+                  glow
+                  className="lg:col-span-2 space-y-5 border border-white/5 bg-slate-950/40 backdrop-blur-md p-6 rounded-2xl"
+                >
+                  <div className="flex justify-between items-center border-b border-white/5 pb-3">
+                    <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      <LayoutDashboard className="w-4 h-4 text-primary-light" />
+                      AI Executive Daily Brief
+                    </h2>
+                    <span className="text-[10px] text-neutral/40 font-mono">
+                      Telemetry Refreshed Just Now
+                    </span>
+                  </div>
+
+                  <div className="bg-primary/5 border border-primary/20 p-4 rounded-xl relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
+                    <span className="text-[9px] font-bold text-primary-light uppercase tracking-widest block">
                       Cross-Domain Recommendation Summary
                     </span>
-                    <p className="text-xs text-neutral-light mt-1 italic font-medium">
+                    <p className="text-xs text-neutral-light mt-1.5 italic font-medium leading-relaxed">
                       "{briefSummary}"
                     </p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-white/5 p-3 rounded-xl">
-                      <span className="text-[10px] text-neutral/50 block font-bold uppercase">
-                        City Health Index
-                      </span>
-                      <span className="text-lg font-bold text-white">84.5 / 100</span>
-                    </div>
-                    <div className="bg-white/5 p-3 rounded-xl">
-                      <span className="text-[10px] text-neutral/50 block font-bold uppercase">
-                        Sustainability Index
-                      </span>
-                      <span className="text-lg font-bold text-emerald-400">79.2 / 100</span>
-                    </div>
-                    <div className="bg-white/5 p-3 rounded-xl">
-                      <span className="text-[10px] text-neutral/50 block font-bold uppercase">
-                        Infrastructure Index
-                      </span>
-                      <span className="text-lg font-bold text-amber-400">81.0 / 100</span>
-                    </div>
-                    <div className="bg-white/5 p-3 rounded-xl">
-                      <span className="text-[10px] text-neutral/50 block font-bold uppercase">
-                        Service Quality Index
-                      </span>
-                      <span className="text-lg font-bold text-purple-400">86.8 / 100</span>
-                    </div>
+                    {[
+                      {
+                        label: "City Health Index",
+                        value: "84.5 / 100",
+                        trend: "+0.4%",
+                        color: "text-white",
+                      },
+                      {
+                        label: "Sustainability Index",
+                        value: "79.2 / 100",
+                        trend: "+1.2%",
+                        color: "text-emerald-400",
+                      },
+                      {
+                        label: "Infrastructure Index",
+                        value: "81.0 / 100",
+                        trend: "+0.8%",
+                        color: "text-amber-400",
+                      },
+                      {
+                        label: "Service Quality Index",
+                        value: "86.8 / 100",
+                        trend: "+1.5%",
+                        color: "text-purple-400",
+                      },
+                    ].map((stat, idx) => (
+                      <div
+                        key={idx}
+                        className="bg-white/5 border border-white/5 p-4 rounded-xl hover:bg-white/10 transition relative group"
+                      >
+                        <span className="text-[10px] text-neutral/50 block font-bold uppercase tracking-wider">
+                          {stat.label}
+                        </span>
+                        <div className="flex justify-between items-end mt-1.5">
+                          <span className={`text-xl font-extrabold tracking-tight ${stat.color}`}>
+                            {stat.value}
+                          </span>
+                          <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                            {stat.trend}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </Card>
 
                 {/* Real-time Event Feed */}
-                <Card className="space-y-4">
-                  <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-400" />
-                    Real-Time Event Feed
-                  </h2>
-                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                <Card className="space-y-4 border border-white/5 bg-slate-950/40 backdrop-blur-md p-6 rounded-2xl">
+                  <div className="border-b border-white/5 pb-3">
+                    <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      <AlertTriangle className="w-4 h-4 text-amber-400" />
+                      Real-Time Event Feed
+                    </h2>
+                  </div>
+
+                  <div className="space-y-3 max-h-48 overflow-y-auto pr-1">
                     {eventFeed.map((e, idx) => (
                       <div
                         key={idx}
-                        className="p-2.5 bg-white/5 rounded-xl border border-white/5 text-xs text-neutral-light"
+                        className="p-3 bg-white/5 rounded-xl border border-white/5 text-xs text-neutral-light flex gap-2.5 items-start hover:border-white/10 transition"
                       >
-                        {e}
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 flex-shrink-0 animate-ping" />
+                        <div className="space-y-0.5">
+                          <p className="leading-relaxed">{e}</p>
+                          <span className="text-[9px] text-neutral/40 font-mono block">
+                            Active Incident
+                          </span>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -418,14 +466,15 @@ export default function CitizenPortalPage() {
                       setEventFeed((prev) => [newAlertText, ...prev]);
                       setNewAlertText("");
                     }}
-                    className="space-y-2 pt-2 border-t border-white/5"
+                    className="space-y-2.5 pt-3 border-t border-white/5"
                   >
                     <Input
                       placeholder="Simulate event log..."
                       value={newAlertText}
                       onChange={(e) => setNewAlertText(e.target.value)}
+                      className="text-xs"
                     />
-                    <Button variant="outline" className="w-full text-xs">
+                    <Button variant="tonal" className="w-full text-xs py-2">
                       Trigger Alert
                     </Button>
                   </form>
